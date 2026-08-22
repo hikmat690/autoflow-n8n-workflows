@@ -1,0 +1,165 @@
+<p align="center">
+  <img src="assets/banner.png" alt="AutoFlow — Free AI Automation Workflows for n8n" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/workflows-8-00D9FF?style=for-the-badge" alt="8 Workflows">
+  <img src="https://img.shields.io/badge/platform-n8n-FF6D5A?style=for-the-badge" alt="n8n">
+  <img src="https://img.shields.io/badge/AI-OpenAI%20gpt--4o--mini-10B981?style=for-the-badge" alt="OpenAI">
+  <img src="https://img.shields.io/badge/license-MIT-FFD700?style=for-the-badge" alt="MIT">
+  <img src="https://img.shields.io/github/stars/enzoemir1/autoflow-n8n-workflows?style=for-the-badge\&color=FFD700" alt="Stars">
+</p>
+
+<p align="center">
+  <strong>8 free, production-ready n8n workflow templates for AI automation.</strong>
+  <br />
+  Content repurposing · Lead generation · Email classifier · RAG chatbot · Social monitor · Client onboarding · Web scraping · Voice assistant
+  <br /><br />
+  Built by <a href="https://automatiabcn.com">Automatia BCN</a> · Barcelona
+</p>
+
+\---
+
+## What's Included
+
+<table>
+<tr>
+<td align="center" width="25%">
+<img src="assets/flowscribe-thumb.png" width="120" alt="FlowScribe"><br />
+<strong>FlowScribe Lite</strong><br />
+<sub>1 content → 4 platforms</sub>
+</td>
+<td align="center" width="25%">
+<img src="assets/leadpilot-thumb.png" width="120" alt="LeadPilot"><br />
+<strong>LeadPilot Lite</strong><br />
+<sub>AI cold email writer</sub>
+</td>
+<td align="center" width="25%">
+<img src="assets/supportflow-thumb.png" width="120" alt="SupportFlow"><br />
+<strong>SupportFlow Lite</strong><br />
+<sub>AI chatbot (no RAG)</sub>
+</td>
+<td align="center" width="25%">
+<img src="assets/inboxzero-thumb.png" width="120" alt="InboxZero"><br />
+<strong>InboxZero Lite</strong><br />
+<sub>Email classifier</sub>
+</td>
+</tr>
+<tr>
+<td align="center">
+<img src="assets/socialpulse-thumb.png" width="120" alt="SocialPulse"><br />
+<strong>SocialPulse Lite</strong><br />
+<sub>Reddit trend monitor</sub>
+</td>
+<td align="center">
+<img src="assets/clientflow-thumb.png" width="120" alt="ClientFlow"><br />
+<strong>ClientFlow Lite</strong><br />
+<sub>Client onboarding</sub>
+</td>
+<td align="center">
+<img src="assets/dataforge-thumb.png" width="120" alt="DataForge"><br />
+<strong>DataForge Lite</strong><br />
+<sub>URL data extractor</sub>
+</td>
+<td align="center">
+<img src="assets/voiceagent-thumb.png" width="120" alt="VoiceAgent"><br />
+<strong>VoiceAgent Lite</strong><br />
+<sub>Call logger</sub>
+</td>
+</tr>
+</table>
+
+\---
+
+## Quick Start
+
+```bash
+# 1. Clone this repo
+git clone https://github.com/enzoemir1/autoflow-n8n-workflows.git
+
+# 2. Import any JSON into n8n
+#    Workflows → Import from File → select a JSON from workflows/
+
+# 3. Connect your credentials
+#    Most need: OpenAI API key + Google Sheets
+
+# 4. Activate and test
+```
+
+\---
+
+## Workflow Details
+
+### FlowScribe Lite — Content Repurposing
+
+Send a blog post via webhook → AI generates optimized content for **Twitter thread + LinkedIn post + Instagram caption + Facebook post** in parallel → saves to Google Sheets.
+
+**Cost:** \~$0.01/run | **Input:** Blog post via webhook | **Output:** 4 platform-specific posts
+
+### LeadPilot Lite — Cold Email Writer
+
+POST a list of leads → AI writes a **personalized cold email + follow-up** for each → saves to Sheets.
+
+**Cost:** \~$0.005/lead | **Input:** Lead list (name, email, title, company) | **Output:** Custom email per lead
+
+### SupportFlow Lite — AI Chatbot
+
+Simple chatbot that answers customer questions using your company info (set via environment variable). No vector database needed.
+
+**Cost:** \~$0.002/message | **Setup:** 2 minutes
+
+### InboxZero Lite — Email Classifier
+
+Polls Gmail every 5 minutes, classifies each new email into: **urgent, important, informational, or spam**. Logs to Sheets.
+
+**Cost:** \~$0.002/email | **Trigger:** Automatic (Gmail poll)
+
+### SocialPulse Lite — Reddit Monitor
+
+Fetches hot posts from a subreddit daily, ranks by engagement, **AI identifies trends + suggests content ideas**.
+
+**Cost:** \~$0.03/scan | **Data source:** Reddit (free, no API key needed)
+
+### ClientFlow Lite — Client Onboarding
+
+Webhook receives client form data → **sends welcome email** via Gmail → logs to Google Sheets pipeline.
+
+**Cost:** Free (no AI) | **Trigger:** Any form (Typeform, Google Forms, Tally)
+
+### DataForge Lite — URL Data Extractor
+
+POST a URL + fields to extract → fetches page → **AI extracts structured data** → returns JSON.
+
+**Cost:** \~$0.003/page | **Input:** Any URL | **Output:** Structured JSON
+
+### VoiceAgent Lite — Call Logger
+
+Receives call data from **Vapi.ai or Bland.ai** webhook → logs caller, duration, transcript to Sheets.
+
+**Cost:** Free | **Trigger:** Vapi/Bland webhook
+
+\---
+
+\---
+
+## Full Versions
+
+These are Lite (free) versions. Full versions add more platforms, A/B testing, advanced analytics, and complete documentation.
+
+|Product|Lite (Free)|Full Version|
+|-|-|-|
+|FlowScribe|4 platforms|8 platforms + A/B testing + posting schedule|
+|LeadPilot|Manual leads|Apollo.io search + AI scoring + auto-send|
+|SupportFlow|Simple chatbot|RAG (Pinecone) + human handoff + chat widget|
+|InboxZero|Classify + log|Auto-actions + draft replies + daily digest|
+|SocialPulse|Reddit only|Reddit + HN + Dev.to + weekly reports|
+|ClientFlow|Email + log|Stripe invoice + Calendar + 7-day follow-up|
+|DataForge|Single URL|Batch scraping + change tracking + reports|
+|VoiceAgent|Call logger|AI analysis + Calendar booking + Slack alerts|
+
+
+
+\---
+
+## 
+
